@@ -64,19 +64,34 @@ p4.id = 4
 p4.name.toUpperCase()
 p4[symbol].nested.toLowerCase()
 
-// TODO: uncomment when implemented types for shaper
-// TODO: add tests with functions
-const shape = { n: 'id', other: 'name', 3: 2, [s2]: symbol }
-const personShaper = shaper(shape)
+const personShaper = shaper({ n: 'id', other: 'name', 3: 2, [s2]: symbol })
 
-// const p6 = personShaper(person)
-// p6[3].toUpperCase()
-// p6.n = 5
-// p6.other.toLowerCase()
-// p6[s2].nested.toLowerCase()
+const p6 = personShaper(person)
+p6[3].toUpperCase()
+p6.n = 5
+p6.other.toLowerCase()
+p6[s2].nested.toLowerCase()
 
-// const p5 = shaper(['id', 'name', 2, symbol])(person)
-// p5[2]
-// p5.id
-// p5.name
-// p5[symbol]
+const callbackShaper = shaper({ initial: ({ name }: typeof person) => name[0] })
+callbackShaper(person).initial.toLowerCase()
+
+const mapped = [person, { ...person, id: 9 }].map(personShaper)
+mapped[0].n.toFixed()
+mapped[0].other.toUpperCase()
+
+// @ts-expect-error inferred number, not any
+p6.n.toUpperCase()
+
+const separateMapper = { optional: 'name' } as const
+declare const withOptional: { name?: string }
+const optionalName = shaper(separateMapper)(withOptional).optional
+optionalName?.toUpperCase()
+// @ts-expect-error an optional property is possibly undefined
+optionalName.toUpperCase()
+
+const reuse = shaper({ renamed: 'value' })
+reuse({ value: 1 }).renamed.toFixed()
+reuse({ value: 'a' }).renamed.toUpperCase()
+
+shaper<{ rename: 'id' }>({ rename: 'id' })(person).rename.toFixed()
+shaper({ rename: 'id' } as const)<typeof person, 'id'>(person).rename.toFixed()

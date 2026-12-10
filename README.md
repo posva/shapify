@@ -56,7 +56,7 @@ const sameUserShaper = shapify.bind(null, { text: 'fullname', value: 'id' })
 const userChoices = users.map(userShaper)
 ```
 
-**⚠️: (#3) this breaks typings (mark them as `unknown`), if you know how to make it work, please file a PR**
+TypeScript infers the selected property types from the object passed to the returned function. If you declare a mapper separately, use `as const` to keep its property names from widening to `string`.
 
 ### Customizing the new value
 

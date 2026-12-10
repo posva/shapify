@@ -20,21 +20,19 @@ declare function shapify<T extends Record<RecordKey, any>, K extends keyof T>(
   obj: T
 ): { [P in K]: T[P] }
 
-// TODO: make it work
+// The input object is inferred when the returned function is called.
 declare function shaper<
-  M extends Record<RecordKey, RecordKey | ((obj: any) => any)>
+  M extends Record<RecordKey, K | ((obj: any) => any)>,
+  K extends RecordKey = RecordKey
 >(
   mapper: M
-): {
-  <T extends Record<RecordKey, any>, K extends keyof T>(obj: T): {
-    [P in keyof M]: M[P] extends K
-      ? T[M[P]] // I don't understand why I have to create a nested ternary
-      : M[P] extends (obj: T) => any
-      ? ReturnType<M[P]>
-      : unknown
-  }
+): <T extends Record<RecordKey, any>, SourceKey extends keyof T = keyof T>(obj: T) => {
+  [P in keyof M]: M[P] extends SourceKey
+    ? T[M[P]]
+    : M[P] extends (obj: T) => any
+    ? ReturnType<M[P]>
+    : unknown
 }
-// declare function shaper(mapper: Record<RecordKey, RecordKey | (obj: any) => any>) : any
 
 declare function keepKeys<T extends Record<RecordKey, any>, K extends keyof T>(
   obj: T
