@@ -7,7 +7,7 @@
 ```sh
 npm install shapify
 # or
-yarn install shapify
+yarn add shapify
 ```
 
 ## Usage
@@ -18,7 +18,7 @@ Given an array of users:
 
 ```js
 const users = [
-  { fullname: 'Eduardo San Martin morote', id: 1, more: 'properties', that: 'exist', but: "you don't always need"]},
+  { fullname: 'Eduardo San Martin morote', id: 1, more: 'properties', that: 'exist', but: "you don't always need" },
   // more users
 ]
 ```
